@@ -1,6 +1,6 @@
 # graphic-design
 
-**A Claude Code project that turns Claude into a graphic designer.** Open this folder in [Claude Code](https://claude.com/claude-code), ask for a poster, flyer, social post, logo, brand identity or deck, and Claude designs it, renders it to PNG or print-ready PDF, checks the render for mistakes and saves the files in `projects/`.
+**A Claude Code plugin that turns Claude into a graphic designer.** Install it (or clone this repo) in [Claude Code](https://claude.com/claude-code), ask for a poster, flyer, social post, logo, brand identity or deck, and Claude designs it, renders it to PNG or print-ready PDF, checks the render for mistakes and saves the files in `projects/` in your current folder.
 
 It comes with a library of **18 poster styles**, all built from the same few free, public-domain photos:
 
@@ -9,6 +9,21 @@ It comes with a library of **18 poster styles**, all built from the same few fre
 ## Quick start
 
 You need [Claude Code](https://claude.com/claude-code), Node.js 18+ and Python 3.10+.
+
+### Option A: install as a plugin (works in any folder)
+
+Inside Claude Code, run:
+
+```
+/plugin marketplace add Ledsav/graphic-design
+/plugin install graphic-design@ledsav
+```
+
+Restart Claude Code (or run `/reload-plugins`) and the design skills are available in every project. The first time Claude renders something it installs the renderer's Node packages, Chromium and the Python packages, and tells you before it does. To update later: `/plugin marketplace update ledsav`.
+
+From a terminal, the same thing is `claude plugin marketplace add Ledsav/graphic-design` then `claude plugin install graphic-design@ledsav`.
+
+### Option B: clone the repo
 
 ```bash
 git clone https://github.com/Ledsav/graphic-design.git
@@ -29,14 +44,14 @@ Then ask in plain words:
 - "Make an A3 gig poster for a jazz night, print-ready with bleed and crop marks."
 - "Instagram carousel (5 slides) announcing our spring collection."
 
-Claude reads `CLAUDE.md`, picks the right skill, proposes a direction, builds the piece, renders it, looks at the render, fixes what's off and gives you the files.
+Claude loads the `design-studio` skill, picks the right skill for the job, proposes a direction, builds the piece, renders it, looks at the render, fixes what's off and gives you the files.
 
 ## How it works
 
 | Part | What it does |
 |---|---|
-| `CLAUDE.md` | Tells Claude to work like a senior designer: which skill fits which job, the process (brief, direction, make, look, deliver) and a critique checklist it runs before handing anything over. |
-| `.claude/skills/` | The skills Claude loads when a job needs them (table below). |
+| `design-studio` skill | Tells Claude to work like a senior designer: which skill fits which job, the process (brief, direction, make, look, deliver) and a critique checklist it runs before handing anything over. |
+| `.claude/skills/` | The skills Claude loads when a job needs them (table below). `.claude-plugin/` makes the same folder installable as a plugin; `CLAUDE.md` points a clone at `design-studio`. |
 | `html-graphics` | The core skill. Designs are HTML/CSS artboards rendered with headless Chromium. The renderer flags fallback fonts, faux bold, clipped or overlapping text and blurry images. |
 | Style library | 18 styles in `.claude/skills/html-graphics/styles/`, each with a spec (`style.md`), CSS tokens, an example poster and a `preview.jpg`. |
 | `projects/` | Finished work, one folder per job: brief, sources and `export/`. |
@@ -51,6 +66,7 @@ Ask "show me the Art Deco style" to get one preview. To add your own house style
 
 | Skill | What it does | Source |
 |---|---|---|
+| `design-studio` | Start here: routes each job to the right skill and sets the process and critique checklist. | This repo |
 | `html-graphics` | Posters, flyers, covers, social posts and ads in HTML/CSS, rendered to exact PNG/JPEG/PDF. Includes the checking renderer, a lettering tool for drawn titles (warps, drips, extrusion, hand-lettered bounce), image treatments (halftone, photocopy, riso, duotone, cut-outs, torn paper, textures), composition guides and the style library. | This repo |
 | `print-production` | Prepress: canvas size with bleed, preflight (PPI, colour mode), CMYK conversion, press PDF with crop marks. | This repo |
 | `canvas-design` | Art prints and abstract pieces as PNG/PDF. Ships 29 open-licence (OFL) font families. | Anthropic |

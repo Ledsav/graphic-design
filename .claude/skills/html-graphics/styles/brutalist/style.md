@@ -29,7 +29,7 @@ Rules: black, white and grey carry the poster; the acid is one rectangle (date, 
 
 - Two families only: one heavy grotesque for display, one monospace for everything else. Display: Archivo Black (default), Anton, Big Shoulders Display 900, Inter Tight 900. Text: Space Mono 400/700 (default), IBM Plex Mono★, DM Mono★.
 - Display is drawn, not typed: stretch each word non-proportionally to fill a structural box exactly, then let the frame crop it.
-  - `L=.claude/skills/html-graphics/scripts/lettering.cjs`
+  - `L=$H/scripts/lettering.cjs`
   - `node $L "MAX" -o assets/max.svg --google "Archivo Black" --tracking -40 --width 860 --height 400` (a word forced into an 860 × 400 box; place it so a third of the last letter runs off the edge)
   - `node $L "Q" -o assets/q.svg --google "Archivo Black" --height 1010` (a single giant glyph that becomes architecture; keep its identifying part, here the tail, inside the frame)
   - Stacks: `node $L "RAW|LOAD" -o t.svg --google Anton --align justify --leading .8 --width 1000 --height 1300`

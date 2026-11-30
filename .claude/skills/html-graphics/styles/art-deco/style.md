@@ -33,7 +33,7 @@ Rules: navy, gold, cream; jade once. Gold appears in two finishes: flat gold for
 - Display: Federo, drawn with `lettering.cjs` and stretched tall (2–3× its natural height) so the contrast of thick and thin strokes becomes the ornament. Alternatives: Limelight (heavier, quirky), Bodoni Moda 900 stretched (Broadway), Poiret One (thin, for a light, airy version), Josefin Sans 700 (geometric, plainer).
 - Make the title into architecture. The example's skyline sets each letter at one horizontal scale (natural width × 1.47) and steps the heights up toward the axis (240, 290, 340, 400, 400, 340, 290, 240 px):
   ```bash
-  L=.claude/skills/html-graphics/scripts/lettering.cjs
+  L=$H/scripts/lettering.cjs
   node $L "E" -o /tmp/n.svg --google Federo --height 100          # natural width at 100 px tall (E = 65)
   node $L "E" -o assets/l3-e.svg --google Federo --width 95 --height 400 --fill '#000'   # used as a mask over the gilt
   ```

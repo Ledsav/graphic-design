@@ -36,7 +36,7 @@ Rules:
 - Display: **Gajraj One** (flared, nouveau-ish, swells well). Alternatives: **Fascinate** (tall, high-contrast, Art Nouveau), **Berkshire Swash** (swash capitals), **Bagel Fat One** (blobby, when the brief is more cartoon). **Monoton** only as an op-art echo line, never the main title. Kablammo reads cartoon, not 60s. Rubik Puddles crashes `lettering.cjs` (opentype.js can't parse its substitutions); set it as HTML text if you need it.
 - The title is always drawn, never typed: letters touching (`--tracking -40` to `-60`), justified lines, tight leading (`.72–.8`), bent into a shape. On a 1080 artboard it spans 900–1060 px.
 - Text: **Righteous** 400, caps, `letter-spacing: .12–.16em`, 18–24 px. Badge numerals in the display face at 90–120 px. Nothing smaller than 18 px; vertical frame text 20–22 px.
-- Lettering presets (`L=.claude/skills/html-graphics/scripts/lettering.cjs`, paint flags `--fill '#ffeec2' --stroke '#2a0b3d' --stroke-width 22`):
+- Lettering presets (`L=$H/scripts/lettering.cjs`, paint flags `--fill '#ffeec2' --stroke '#2a0b3d' --stroke-width 22`):
 
 ```bash
 # Grin / smile under a face (the example): the block bent round a circle below
@@ -56,7 +56,7 @@ node $L "BOTTOM" -o assets/bottom.svg --google "Gajraj One" --tracking -40 --war
 
 - A single figure or face, flattened into the palette: an animal, a portrait, a hand, an eye, a flower. The shared `chelsea-cut.png` (cat) works; so does no photo at all (pattern plus lettering). Never a recognisable real person without their consent.
 - Posterize to the palette in two steps. First a grey, contrast-set file at the final display size:
-  `python3 .claude/skills/html-graphics/scripts/treat.py duotone in-cut.png -o assets/x-grey.png --width <display px> --colors '#000000,#ffffff' --levels .2,.62`
+  `python3 $H/scripts/treat.py duotone in-cut.png -o assets/x-grey.png --width <display px> --colors '#000000,#ffffff' --levels .2,.62`
   Then `class="psy-poster"` (the `#psy-poster` filter, in Build) maps four luminance bands to ink, magenta, orange and cream, smooths them with a 5 px blur and cuts a crisp edge. Pick `--levels` so each band gets 15–35% of the subject (the 10th and 90th luminance percentiles near .2 and .85); with no cream band the face goes muddy.
 - Redraw the one feature that matters on top of the photo: eyes as `.psy-rays` irises with slit or spiral pupils, a mouth, a third eye. That is what turns a filtered photo into a drawing.
 - A cut-out that is cropped by its photo (chin, shoulders) must bleed off the frame or end under the title. Where neither works, clip it with a `clip-path: path()` curve concentric with the title so the edge looks drawn.

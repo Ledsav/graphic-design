@@ -59,7 +59,7 @@ Designers decide the composition small and fast, before details.
 Turns text into real glyph outlines (Google Fonts or a local file) and reshapes them, outputting an SVG.
 
 ```bash
-L=.claude/skills/html-graphics/scripts/lettering.cjs
+L=$H/scripts/lettering.cjs
 node $L "JAZZ" -o title.svg --google "Bowlby One" --warp bulge --amount .35 --jitter .5 --extrude 26 --extrude-color '#5a1033' --fill '#ef5a24' --width 900
 node $L "COSTA|FANTASMA" -o title.svg --google Sancreek --align justify --leading .82 --drip .7 --width 900
 node $L "HALLOWEEN|PARTY" -o title.svg --google Creepster --align justify --warp arch --amount .22 --drip .6 --fill '#ff2b2b' --stroke '#1a0000' --stroke-width 14 --width 900

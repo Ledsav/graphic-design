@@ -31,7 +31,7 @@ Rules: one warm family plus chocolate. The stripe stack is always the same four,
 
 - Display: Shrikhand, drawn with `lettering.cjs` as a justified stack rising to the right, with a cream inline, a chocolate outline and a chocolate drop:
   ```bash
-  L=.claude/skills/html-graphics/scripts/lettering.cjs
+  L=$H/scripts/lettering.cjs
   node $L "SLOW|ROAST" -o assets/title.svg --google Shrikhand --align justify --leading .84 --tracking -10 --warp rise --amount .22 --fill '#d9631e' --stroke '#f3e3c3' --stroke-width 12 --stroke2 '#4a2511' --stroke2-width 30 --extrude 34 --extrude-angle 120 --extrude-color '#4a2511' --width 680
   ```
   Alternatives: Cooper-style soft serifs (Young Serif at display size, Fraunces 900 soft), Bagel Fat One, Righteous (for a funk sans), Monoton (disco, one line), Rye (country).
@@ -41,7 +41,7 @@ Rules: one warm family plus chocolate. The stripe stack is always the same four,
 ## Imagery
 
 - One warm photo of an object, cut out and pushed into the palette with a four-stop duotone, so it looks like faded period print:
-  `treat.py duotone .claude/skills/html-graphics/styles/_shared/photos/coffee-cut.png -o assets/coffee-warm.png --width 1040 --colors '#3b1d0e,#a63c1c,#e3a92b,#f6e6c4' --levels .04,.86`
+  `treat.py duotone $H/styles/_shared/photos/coffee-cut.png -o assets/coffee-warm.png --width 1040 --colors '#3b1d0e,#a63c1c,#e3a92b,#f6e6c4' --levels .04,.86`
 - Objects suit it: a cup, a record, a can, a plant, a car, a guitar. People only with rights, and warm-toned the same way.
 - Let the photo bleed off a corner. Low resolution is fine here (the duotone and grain hide it), but don't go past about 2× upscale.
 - Drawn shapes: the stripe band (four offset strokes along one curve, built by the example's script), rainbow arcs (`.r70-arcs`), sunburst rays (`.r70-sunburst`), the starburst sticker (a 22-point star path).

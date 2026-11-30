@@ -7,7 +7,7 @@ description: Prepress and print-ready export for anything that will be physicall
 
 Screen design forgives; print does not. A design that looks perfect as a PNG can come back from the printer with white slivers at the edges, a muddy palette, soft type, or a logo cut in half by the trimmer. This skill closes that gap.
 
-`scripts/prepress.py` is relative to this skill's directory. Run it from the project root with the full path, e.g. `python3 .claude/skills/print-production/scripts/prepress.py size --trim a4`. It needs Pillow; `sheet` also needs reportlab.
+`scripts/prepress.py` is in this skill's folder, `${CLAUDE_SKILL_DIR}`. Run it from the project with the full path, e.g. `python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" size --trim a4`. It needs Pillow; `sheet` also needs reportlab.
 
 ## Workflow
 
@@ -16,9 +16,9 @@ Screen design forgives; print does not. A design that looks perfect as a PNG can
 Ask (or decide, and say so): finished size, printing method (digital / offset / large-format), paper (coated / uncoated), and whether the printer has a spec sheet. A printer's spec sheet beats every default below.
 
 ```bash
-python3 .claude/skills/print-production/scripts/prepress.py size --trim a4 --bleed 3mm
-python3 .claude/skills/print-production/scripts/prepress.py size --trim 8.5x11in --bleed 0.125in
-python3 .claude/skills/print-production/scripts/prepress.py size --trim business-card-eu
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" size --trim a4 --bleed 3mm
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" size --trim 8.5x11in --bleed 0.125in
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" size --trim business-card-eu
 ```
 
 Design at the **design canvas** size it prints (trim + bleed). Run any other design skill (canvas-design, banner-design, design...) at exactly that pixel size.
@@ -34,7 +34,7 @@ Never put a thin border right at the trim. Drift makes it visibly uneven; either
 ### 3. Preflight
 
 ```bash
-python3 .claude/skills/print-production/scripts/prepress.py check out/poster.png --trim a4
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" check out/poster.png --trim a4
 ```
 
 It reports effective PPI at the printed size, colour mode, embedded profile, transparency, and aspect mismatch. Fix every FAIL. Exit code is 1 on FAIL.
@@ -42,7 +42,7 @@ It reports effective PPI at the printed size, colour mode, embedded profile, tra
 ### 4. Convert to CMYK
 
 ```bash
-python3 .claude/skills/print-production/scripts/prepress.py cmyk out/poster.png -o out/poster-cmyk.tif --icc path/to/printer-profile.icc
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" cmyk out/poster.png -o out/poster-cmyk.tif --icc path/to/printer-profile.icc
 ```
 
 With the printer's ICC profile (common ones: FOGRA39/FOGRA51 for European coated, GRACoL2013 / SWOP for US), conversion is colour-managed. Without one it falls back to a naive conversion; say so to the user and present colours as approximate. Some digital printers want RGB: follow their spec.
@@ -52,7 +52,7 @@ After conversion, saturated screen colours (electric blues, neon greens, hot mag
 ### 5. Build the press PDF
 
 ```bash
-python3 .claude/skills/print-production/scripts/prepress.py sheet out/poster-cmyk.tif -o out/poster-press.pdf --trim a4 --bleed 3mm
+python3 "${CLAUDE_SKILL_DIR}/scripts/prepress.py" sheet out/poster-cmyk.tif -o out/poster-press.pdf --trim a4 --bleed 3mm
 ```
 
 Produces a PDF with the artwork at exact physical size, TrimBox and BleedBox set, and registration crop marks in a slug outside the bleed. `--no-marks` for printers who add their own (many online printers want no marks, bleed included). `--crop` centre-crops artwork whose aspect is off.

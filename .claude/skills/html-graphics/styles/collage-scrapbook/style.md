@@ -31,7 +31,7 @@ Rules: paper tones plus black plus exactly one bright accent. Photos bring their
 
 - **Title: ransom note.** One letter per scrap, each in a different face, colour and size, each scrap rotated -8° to +8°. Draw each letter with `lettering.cjs` (one SVG per letter, so glyph shapes are exact and can mask photos):
   ```bash
-  L=.claude/skills/html-graphics/scripts/lettering.cjs
+  L=$H/scripts/lettering.cjs
   node $L "P" -o assets/r0-p.svg --google "Abril Fatface" --height 300 --fill '#161514'
   node $L "P" -o assets/r2-p.svg --google "Bodoni Moda" --weight 900 --italic --height 300 --fill '#161514'
   node $L "R" -o assets/r4-r.svg --google "Anton" --height 300 --fill '#ff3f8e'
@@ -49,7 +49,7 @@ Rules: paper tones plus black plus exactly one bright accent. Photos bring their
 - **Two or three photos at clearly different scales**, each from a different "source": one big colour photo (the anchor or the star), one photocopied black-and-white clipping, one small object cut out with a white scissor rim. Plus one large texture photo as a background sheet (space, sea, grass, brick).
 - Commands (shared photos from `styles/_shared/photos/`; your own in `assets/`):
   ```bash
-  T=.claude/skills/html-graphics/scripts/treat.py
+  T=$H/scripts/treat.py
   python3 $T torn hubble_deep_field.jpg -o assets/hubble-torn.png --edges top,bottom,left,right --depth 40 --rim 10 --rim-color '#f4efe4'
   python3 $T photocopy rocket-strip.jpg -o rk.png --width 400 --levels .24,.52 --specks .5 --grit .4 --paper '#ece6d6' --ink '#151515'
   python3 $T torn rk.png -o assets/rocket-copy-torn.png --edges top,bottom --depth 30 --rim 8 --rim-color '#f6f2e8'

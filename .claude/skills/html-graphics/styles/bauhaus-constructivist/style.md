@@ -32,7 +32,7 @@ Rules: red dominates as a single shape, black carries the type, yellow and blue 
 - Type is construction. Three ways, in order of impact:
   1. **Crescendo:** the title grows letter by letter along the axis, so its silhouette is a cone from the point of origin (the example; built in its script, letter size proportional to distance from the lens, beam fitted to the word).
   2. **On the axis:** a word set in one size and rotated to the diagonal, cut into the wedge or reversed out of the bar.
-  3. **Static crescendo with lettering.cjs:** `node .claude/skills/html-graphics/scripts/lettering.cjs "MONTAGE" -o assets/title.svg --google "League Spartan" --weight 900 --warp perspective --amount .6 --width 1100 --fill '#efe6d2'`, then rotate the SVG to the axis.
+  3. **Static crescendo with lettering.cjs:** `node $H/scripts/lettering.cjs "MONTAGE" -o assets/title.svg --google "League Spartan" --weight 900 --warp perspective --amount .6 --width 1100 --fill '#efe6d2'`, then rotate the SVG to the axis.
 - Sizes on a 1080 artboard: crescendo letters 60–330 px; slogan 78 px (`.bc-display`, line height .9); bar text 44 px (`.bc-head`) or 24 px semibold caps; info 22 px Jost (`.bc-text`); labels 18 px caps tracked `.04em` (`.bc-small`).
 - Only two angles: the axis and the frame (0° / 90°). Text rotated to the axis reads upward (−45° or −30°), never downward.
 
@@ -41,7 +41,7 @@ Rules: red dominates as a single shape, black carries the type, yellow and blue 
 - One black-and-white photo, cut out: a person doing something with an instrument (camera, megaphone, hand, telescope, machine), placed so the action points along the axis. Photomontage, not illustration.
 - Cut out, crop to the action, then map to two inks at the display size:
   ```bash
-  T=.claude/skills/html-graphics/scripts/treat.py
+  T=$H/scripts/treat.py
   python3 $T cutout photo.jpg -o cut.png
   python3 $T duotone cut.png -o assets/figure.png --colors '#141414,#efe6d2' --levels .04,.8
   ```

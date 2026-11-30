@@ -31,7 +31,7 @@ Rules: four inks plus paper, like four screens. Every flat shape is one ink; ove
 - Display: Shrikhand, drawn with `lettering.cjs`: a left-aligned stack, bulged, bounced, with a key-ink extrusion. Alternatives: Bowlby One (rounder, stable), Chango (fat, wide), Lilita One, Rye (western), Sancreek (circus). Never a straight, unextruded title.
 - The title takes part in the scene: half under the water line, sitting on a hill, held by the character, wrapped round the sun. Draw it twice with the same flags in two inks when the scene splits it (the example: vermilion above the surface, paper below, the lower copy clipped to the water and wobbled):
   ```bash
-  L=.claude/skills/html-graphics/scripts/lettering.cjs
+  L=$H/scripts/lettering.cjs
   node $L "DEEP|WATER" -o assets/title-above.svg --google Shrikhand --align left --leading .84 --warp bulge --amount .22 --jitter .35 --seed 4 --fill '#e8532b' --extrude 16 --extrude-angle 120 --extrude-color '#182b3a' --width 960
   node $L "DEEP|WATER" -o assets/title-below.svg --google Shrikhand --align left --leading .84 --warp bulge --amount .22 --jitter .35 --seed 4 --fill '#f2e6c9' --extrude 16 --extrude-angle 120 --extrude-color '#182b3a' --width 960
   node $L "BLUES" -o assets/blues.svg --google Shrikhand --warp wave --amount .35 --freq 1.2 --jitter .2 --fill '#f2e6c9' --width 470

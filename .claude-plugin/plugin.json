@@ -1,0 +1,13 @@
+{
+  "name": "graphic-design",
+  "version": "1.0.0",
+  "description": "Turns Claude into a graphic designer: posters, flyers, social posts, logos, brand identity, decks and print-ready PDFs, with 18 ready-made poster styles and a renderer that checks its own output.",
+  "author": {
+    "name": "Alberto Valdes Rey",
+    "url": "https://www.albertovaldesrey.com"
+  },
+  "homepage": "https://github.com/Ledsav/graphic-design",
+  "repository": "https://github.com/Ledsav/graphic-design",
+  "keywords": ["graphic-design", "poster", "design", "branding", "print", "social-media", "skills"],
+  "skills": "./.claude/skills/"
+}

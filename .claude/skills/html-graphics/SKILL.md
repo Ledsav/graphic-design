@@ -15,6 +15,7 @@ The bar is a poster a working designer would be proud of: a strong image with a 
 |---|---|
 | `scripts/render.cjs` | Renderer and checker (Node + Playwright) |
 | `scripts/lettering.cjs` | Drawn titles: glyph outlines warped (arch, bulge, wave, rise, perspective), jittered, dripped, outlined, extruded; per-letter copies for interlocking (Node + opentype.js) |
+| `scripts/use-style.cjs` | Copies a style's CSS and the bundled-font stylesheet into a project's `style/` folder, so the HTML links them locally wherever the project lives |
 | `scripts/treat.py` | Image treatments, silhouette contours and textures (Python, Pillow + numpy; rembg optional) |
 | `templates/artboard.html` | Starting file: tokens, artboard, guides |
 | `templates/filters.html` | SVG filter library: rough, wobble, distress, speckle, ink-bleed, sticker, threshold, duotone, posterize, misregister, neon, torn |
@@ -25,17 +26,21 @@ The bar is a poster a working designer would be proud of: a strong image with a 
 | `references/css-techniques.md` | Composition, type, colour, texture, shape and image techniques with snippets |
 | `references/formats.md` | Sizes and safe areas for social, ads, covers, print |
 
-Run everything from the repo root, e.g. `node .claude/skills/html-graphics/scripts/render.cjs projects/x/poster.html`.
+### Paths
+
+`$H` means this skill's folder: `${CLAUDE_SKILL_DIR}`. Set it once in each shell (`H="${CLAUDE_SKILL_DIR}"`). Every command in this skill, its references and the style specs is written against it (`L=$H/scripts/lettering.cjs`, `T=$H/scripts/treat.py`, shared photos in `$H/styles/_shared/photos/`). Relative paths in this file (`styles/`, `references/`, `templates/`) are inside `$H`.
+
+Run commands from the user's working directory and keep each job in `projects/<project>/` there. This works the same in a clone of graphic-design (where `$H` is `.claude/skills/html-graphics`) and when the skills are installed as a plugin.
 
 ## Workflow
 
 1. **Brief.** What it is, where it appears, exact size (`references/formats.md`), the real copy, brand assets, how many options. For print, run `print-production` first and build the artboard in mm with bleed.
 2. **Image.** Decide where the image comes from before anything else (`references/imagery.md`): the user's assets, AI generation, or public-domain collections. Never invent a photo source or use one without a licence.
-3. **Direction.** Pick a style from `styles/README.md` (the brief table in `references/poster-styles.md` helps), read its `style.md` in full and link its `tokens.css`. If the user names or shows a look that isn't in the library, take the closest style and say what you change. Then write a short plan: palette (4–6 hex), display face and how the title will be drawn, the image treatment, and the one bold move. For new work, offer 2–3 directions. Check the plan against the generated-design defaults listed in `frontend-design` and change anything generic.
+3. **Direction.** Pick a style from `styles/README.md` (the brief table in `references/poster-styles.md` helps), read its `style.md` in full and link it into the project with `node "$H/scripts/use-style.cjs" <id> projects/<project>` (see Build). If the user names or shows a look that isn't in the library, take the closest style and say what you change. Then write a short plan: palette (4–6 hex), display face and how the title will be drawn, the image treatment, and the one bold move. For new work, offer 2–3 directions. Check the plan against the generated-design defaults listed in `frontend-design` and change anything generic.
 4. **Prepare assets** with `scripts/treat.py` (image, cut-out, contour, textures) and `scripts/lettering.cjs` (title) into `projects/<project>/assets/`, at the final pixel size (artboard × export scale).
 5. **Composition thumbnails.** Before any detail, build 4–6 rough layouts as artboards in one file, each a different archetype from `references/type-and-composition.md`, with only the image and the title. Render with `--sheet`, pick the strongest, and say why. Never go straight to the centred title / image / info stack.
-6. **Build.** Copy `templates/artboard.html` to `projects/<project>/<piece>.html`. Paste `templates/filters.html` after `<body>` when you need filters. Follow the build rules below.
-7. **Render and look.** `node .claude/skills/html-graphics/scripts/render.cjs projects/<project>/<piece>.html --sheet`. Open the PNG with Read. Fix every WARN, or confirm it's intended and mark it (`data-allow-overlap`, `data-ignore`). Critique against the composition critique in `type-and-composition.md`, the finishing pass in `poster-styles.md` and the checklist in `CLAUDE.md`. Do at least two passes; the first render is never the last.
+6. **Build.** Run `node "$H/scripts/use-style.cjs" <id> projects/<project>` (`none` for no library style: you still get the bundled fonts). Copy `templates/artboard.html` to `projects/<project>/<piece>.html`; it links `style/fonts.css`, and with a library style add `style/_base.css` and `style/tokens.css` after it. Paste `templates/filters.html` after `<body>` when you need filters. Follow the build rules below.
+7. **Render and look.** `node "$H/scripts/render.cjs" projects/<project>/<piece>.html --sheet`. Open the PNG with Read. Fix every WARN, or confirm it's intended and mark it (`data-allow-overlap`, `data-ignore`). Critique against the composition critique in `type-and-composition.md`, the finishing pass in `poster-styles.md` and the critique checklist in the `design-studio` skill. Do at least two passes; the first render is never the last.
 8. **Export** (table below) and hand off: files, a short rationale, image credits.
 
 ## Build rules
@@ -53,12 +58,12 @@ Run everything from the repo root, e.g. `node .claude/skills/html-graphics/scrip
 
 When the user asks to see a style ("show me Art Deco", "what does riso look like", "send me a reference"), send `styles/<id>/preview.jpg` with SendUserFile; for "what styles do we have", send `styles/catalog.jpg` and list the names from `styles/README.md`. Each example is a working HTML file, so a reference can be re-rendered or adapted.
 
-To add a style (or a client's house style), copy the format of an existing folder, fill every section of `style.md`, build an original `example.html`, and run `python3 .claude/skills/html-graphics/scripts/previews.py <id>` to render its preview and refresh the catalog.
+To add a style (or a client's house style), copy the format of an existing folder, fill every section of `style.md`, build an original `example.html`, and run `python3 "$H/scripts/previews.py" <id>` to render its preview and refresh the catalog.
 
 ## Renderer
 
 ```bash
-node .claude/skills/html-graphics/scripts/render.cjs <file.html> [more.html] [options]
+node "$H/scripts/render.cjs" <file.html> [more.html] [options]
 ```
 
 | Goal | Flags |
@@ -82,18 +87,21 @@ Chrome rounds PDF page sizes up to whole points (≤ 0.35 mm). That lands in the
 
 ## Lettering
 
-`node .claude/skills/html-graphics/scripts/lettering.cjs --help`. Examples and the effect table are in `references/type-and-composition.md`. Use it for the title of nearly every expressive poster; plain HTML text for the small print.
+`node "$H/scripts/lettering.cjs" --help`. Examples and the effect table are in `references/type-and-composition.md`. Use it for the title of nearly every expressive poster; plain HTML text for the small print.
 
 ## Treatments
 
-`python3 .claude/skills/html-graphics/scripts/treat.py <command> --help` for every option.
+`python3 "$H/scripts/treat.py" <command> --help` for every option.
 
 `halftone`, `photocopy`, `duotone`, `riso`, `cutout`, `outline`, `torn`, `contour`, `texture grain|paper|dust|folds|grunge`. See `references/imagery.md` for the command table and blend modes. `riso` also prints a finished flat two-ink poster: design in two inks with multiply overlaps, render, then run it on the PNG.
 
 ## Setup
 
-- Node: `npm install` at the repo root (Playwright and opentype.js from `package.json`), then `npx playwright install chromium`. A globally installed Playwright works too.
-- Python: `pip install -r requirements.txt`. For cut-outs, also `pip install rembg onnxruntime` (the model downloads on first use).
+The scripts' dependencies are declared at the root of the skill set, `R="$H/../../.."` (the repo root in a clone, the plugin folder when installed as a plugin).
+
+- **First run:** if `render.cjs` or `lettering.cjs` fails with `Cannot find module 'playwright'` (or `opentype.js`), or Chromium is missing, install once and rerun: `npm install --prefix "$R"` then `npx --prefix "$R" playwright install chromium`. A globally installed Playwright works too. Tell the user what you are installing.
+- Python: `pip install -r "$R/requirements.txt"` when `treat.py`, `previews.py` or `print-production` reports a missing module. For cut-outs, also `pip install rembg onnxruntime` (the model downloads on first use).
+- A plugin update installs into a new folder, so the first run after an update may need the Node step again.
 
 ## Troubleshooting
 

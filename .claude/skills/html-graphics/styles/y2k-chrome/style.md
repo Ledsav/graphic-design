@@ -37,7 +37,7 @@ Rules: the poster is silver and blue; lilac is the light; hot pink and lime are 
 - Chrome lettering is two SVGs with identical flags, so their viewBoxes match: a mask copy (white face, transparent stroke) and an outline copy (navy face and stroke) placed in the same box behind it.
 
 ```bash
-L=.claude/skills/html-graphics/scripts/lettering.cjs
+L=$H/scripts/lettering.cjs
 node $L "ZERO" -o assets/zero-mask.svg --google "Zen Dots" --width 620 --jitter .35 --seed 5 --stroke transparent --stroke-width 14 --fill '#fff'
 node $L "ZERO" -o assets/zero-line.svg --google "Zen Dots" --width 620 --jitter .35 --seed 5 --stroke '#0a0f2c' --stroke-width 14 --fill '#0a0f2c'
 # one giant letter (stroke 22 for 1000 px and up)

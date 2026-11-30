@@ -53,7 +53,7 @@ Rules: two inks plus the photo, and the photo is graded into those inks with `tr
 
 Photos (Unsplash License, free to use; credited anyway): marble statue by Nayani Teixeira, skater by Ilya Yarmosh, DJ in red smoke by A J., hooded boxer by Eser GOAT. The originals aren't in the repo (3000 px each): download them from Unsplash into a `src/` folder next to your project and make the cut-outs with `scripts/treat.py cutout` (`statue-cut.png`, `skater-cut2.png`, `boxer-clean.png` is the boxer cut-out with the sneaker and glove logos painted out). Keep brand marks out: the boxer uses `boxer-clean.png`, the hoodie print and glove emblem are knocked back in `prep/boxer.py`, the skater's shoe stripes, tongue and pocket logos in `prep/skater.py`, the deck graphic is replaced by a flat red deck, and the DJ crop stops short of the laptop.
 
-| Poster | Commands (run from a folder holding `src/` and `_out/`; `$T` = `python .claude/skills/html-graphics/scripts/treat.py`) |
+| Poster | Commands (run from a folder holding `src/` and `_out/`; `$T` = `python $H/scripts/treat.py`) |
 |---|---|
 | Boxer | `python styles/poster-graphic/prep/boxer.py src/boxer-clean.png _out/boxer-prep.png 1.4` then `$T duotone _out/boxer-prep.png -o assets/boxer-duo.png --colors '#0b0505,#3a140e,#a04a2c,#f4d090' --levels 0,.6 --gamma .76`. Mirrored in CSS (`scaleX(-1)`) so the body falls across ROUND and LAST stays readable. |
 | Statue | Crop `src/statue-cut.png` (800,0)-(2050,1400) to 2250x2520, `$T duotone ... -o assets/statue-red.png --colors '#330606,#9c1f16,#e5664a,#fdcaa8' --gamma .92`. Loupe sheet: crop `src/statue.jpg` (850,250)-(2000,1000) to 2588x1688, `$T duotone ... -o assets/statue-loupe.png --colors '#2a0605,#b03a26,#f5b48c,#fff0dc' --gamma .9`. |

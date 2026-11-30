@@ -10,12 +10,12 @@ Each folder is one visual style with the same parts:
 | `preview.jpg` | The rendered example. Show it when someone asks for a reference of the style |
 | `assets/` | Lettering SVGs, treated images and textures the example uses (optional) |
 
-Shared photos live in `_shared/photos/` (public domain and CC0, see `_shared/CREDITS.md`).
+Commands in the specs use `$H` for the html-graphics skill folder (`L=$H/scripts/lettering.cjs`, `T=$H/scripts/treat.py`). Shared photos live in `_shared/photos/` (public domain and CC0, see `_shared/CREDITS.md`).
 
 ## Using a style
 
 1. Pick from the catalog below by mood, use and format. When the user asks to see a style, send its `preview.jpg` (or `catalog.jpg` for all of them).
-2. Read the style's `style.md` in full. Start the piece from the plain template or the example's structure, and link `styles/_base.css` and the style's `tokens.css` (paths relative to the project file, e.g. `../../.claude/skills/html-graphics/styles/riso-two-ink/tokens.css` from `projects/<slug>/`).
+2. Read the style's `style.md` in full. Start the piece from the plain template or the example's structure, and copy the style's CSS into the project with `node "$H/scripts/use-style.cjs" <id> projects/<slug>` (`$H` is the html-graphics skill folder). Then link `style/fonts.css`, `style/_base.css` and `style/tokens.css` from the piece's HTML.
 3. Follow the sections in order: palette, typography (lettering commands), imagery (treatment commands), texture stack, composition. Make the piece specific to its brief; the example shows the style, not a layout to reuse.
 4. Run the style's "Check before delivering" list on top of the usual critique.
 
@@ -53,7 +53,7 @@ One paragraph: what the style is, where it comes from, why it works.
 
 ## Previews and catalog
 
-`python3 .claude/skills/html-graphics/scripts/previews.py` renders every `example.html`, applies any `post` step, writes each `preview.jpg`, rebuilds `catalog.jpg`, and refreshes the table below from the front matter. Pass style ids to rebuild only those.
+`python3 "$H/scripts/previews.py"` renders every `example.html`, applies any `post` step, writes each `preview.jpg`, rebuilds `catalog.jpg`, and refreshes the table below from the front matter. Pass style ids to rebuild only those.
 
 ## Catalog
 

@@ -37,7 +37,7 @@ Rules: flat colour fills, every filled shape outlined in ink. Warm (ochre, sienn
 - Text: Cormorant Garamond. Small caps tracked `.16em` at 20–22 px for labels and the ring line; 600 weight at 24 px for details; italic 600 at 26 px for a tagline. Dates can be set in Federant at 48–56 px. Nothing below 20 px: Cormorant's x-height is small.
 
 ```bash
-L=.claude/skills/html-graphics/scripts/lettering.cjs
+L=$H/scripts/lettering.cjs
 node $L "Félin" -o assets/title-felin.svg --google Federant --warp arch --amount -.22 --tracking 10 --width 960 --fill '#6e7b58' --stroke '#3b2a20' --stroke-width 14
 node $L "Félin" --google Federant --list -o x.svg      # 0 F, 1 é, 2 l, 3 i, 4 n
 node $L "Félin" -o assets/title-felin-front.svg --google Federant --warp arch --amount -.22 --tracking 10 --width 960 --fill '#6e7b58' --stroke '#3b2a20' --stroke-width 14 --only 3
@@ -53,7 +53,7 @@ The `--only` copy goes in the same box above the halo, so a letter whose dot or 
 - Prepare a greyscale cut-out at the display size, with the levels stretched to the subject's own range (find the 5th and 98th percentile of its luminance), then flatten it live with the `#nv-tones` filter from `example.html` (blur 7, luminance snapped to ink / sienna / ochre / paper, contours between tones, a 5 px keyline round the silhouette):
 
 ```bash
-python3 .claude/skills/html-graphics/scripts/treat.py duotone .claude/skills/html-graphics/styles/_shared/photos/chelsea-cut.png -o assets/cat-tone.png --width 1600 --levels .25,.6 --colors '#000000,#ffffff'
+python3 $H/scripts/treat.py duotone $H/styles/_shared/photos/chelsea-cut.png -o assets/cat-tone.png --width 1600 --levels .25,.6 --colors '#000000,#ffffff'
 ```
 
 - Tune in the filter: `stdDeviation` 4–9 (bigger = flatter, fewer specks); the ten `tableValues` steps set how much of each tone you get (the example uses ink 20%, sienna 20%, ochre 40%, paper 20% of the range). Mirror the subject (`transform: scaleX(-1)`) so it looks into the poster, at the title.

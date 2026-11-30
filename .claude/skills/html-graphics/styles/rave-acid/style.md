@@ -31,7 +31,7 @@ Rules: two inks on black, acid dominant, magenta as its echo and for labels. Aci
 - Display: Dela Gothic One, drawn with `lettering.cjs` and stretched non-proportionally (`--width` and `--height` together). Alternatives: Anton, Six Caps (condensed), Krona One and Syncopate (wide, techno), Unbounded 900. Monoton only as an echo line.
 - Build the title into a machine. The example's analyser sets each letter as one frequency band, 138 px wide, stretched to a different height, with a taller magenta copy behind it as the peak hold:
   ```bash
-  L=.claude/skills/html-graphics/scripts/lettering.cjs
+  L=$H/scripts/lettering.cjs
   node $L "Q" -o assets/bar-1.svg  --google "Dela Gothic One" --width 138 --height 1662 --fill '#d4ff00'   # body 1330 x 1.25: Q's tail dives off the bottom
   node $L "Q" -o assets/peak-1.svg --google "Dela Gothic One" --width 138 --height 1738 --fill '#ff1fa8'   # body + 60 px peak, same scaling
   ```

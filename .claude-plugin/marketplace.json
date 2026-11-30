@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ledsav",
+  "description": "Claude Code plugins by Alberto Valdes Rey",
+  "owner": {
+    "name": "Alberto Valdes Rey",
+    "url": "https://www.albertovaldesrey.com"
+  },
+  "plugins": [
+    {
+      "name": "graphic-design",
+      "description": "Turns Claude into a graphic designer: posters, flyers, social posts, logos, brand identity, decks and print-ready PDFs, with 18 ready-made poster styles.",
+      "author": { "name": "Alberto Valdes Rey" },
+      "category": "design",
+      "source": "./",
+      "homepage": "https://github.com/Ledsav/graphic-design"
+    }
+  ]
+}
