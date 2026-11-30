@@ -1,58 +1,104 @@
 # graphic-design
 
-A Claude Code workspace set up as a full-service graphic design studio. Open this repo in Claude Code and ask for a logo, a poster, a brand identity, a social campaign, a deck or a print-ready flyer. `CLAUDE.md` makes Claude work like a senior designer, and the skills in `.claude/skills/` supply the craft.
+**A Claude Code project that turns Claude into a graphic designer.** Open this folder in [Claude Code](https://claude.com/claude-code), ask for a poster, flyer, social post, logo, brand identity or deck, and Claude designs it, renders it to PNG or print-ready PDF, checks the render for mistakes and saves the files in `projects/`.
 
-## Skills
+It comes with a library of **18 poster styles**, all built from the same few free, public-domain photos:
+
+![The 18 styles in the library](.claude/skills/html-graphics/styles/catalog.jpg)
+
+## Quick start
+
+You need [Claude Code](https://claude.com/claude-code), Node.js 18+ and Python 3.10+.
+
+```bash
+git clone https://github.com/Ledsav/graphic-design.git
+cd graphic-design
+
+npm install                         # renderer and lettering tool
+npx playwright install chromium     # headless browser that renders the designs
+pip install -r requirements.txt     # image treatments and PDF export
+
+claude                              # start Claude Code in this folder
+```
+
+Then ask in plain words:
+
+- "Show me the styles you have." (Claude sends the catalog above.)
+- "Make a riso-style poster for a techno night on 14 March at Unit 9, 4:5 for Instagram."
+- "Design a logo for Ember, an artisan coffee roaster. Give me three directions first."
+- "Make an A3 gig poster for a jazz night, print-ready with bleed and crop marks."
+- "Instagram carousel (5 slides) announcing our spring collection."
+
+Claude reads `CLAUDE.md`, picks the right skill, proposes a direction, builds the piece, renders it, looks at the render, fixes what's off and gives you the files.
+
+## How it works
+
+| Part | What it does |
+|---|---|
+| `CLAUDE.md` | Tells Claude to work like a senior designer: which skill fits which job, the process (brief, direction, make, look, deliver) and a critique checklist it runs before handing anything over. |
+| `.claude/skills/` | The skills Claude loads when a job needs them (table below). |
+| `html-graphics` | The core skill. Designs are HTML/CSS artboards rendered with headless Chromium. The renderer flags fallback fonts, faux bold, clipped or overlapping text and blurry images. |
+| Style library | 18 styles in `.claude/skills/html-graphics/styles/`, each with a spec (`style.md`), CSS tokens, an example poster and a `preview.jpg`. |
+| `projects/` | Finished work, one folder per job: brief, sources and `export/`. |
+
+### The 18 styles
+
+Art Deco · Art Nouveau · Bauhaus constructivist · Brutalist · Collage scrapbook · Editorial cover with depth · Halftone punk · Illustrated screen-print · Neon horror · Photocopy zine · Poster graphic (Pinterest/Behance) · Psychedelic 60s · Rave acid · Retro 70s · Riso two-ink · Sticker cut-out · Swiss International · Y2K chrome
+
+Ask "show me the Art Deco style" to get one preview. To add your own house style, copy a style folder and follow the format in [`styles/README.md`](.claude/skills/html-graphics/styles/README.md); every piece for that brand then stays consistent.
+
+### Skills
 
 | Skill | What it does | Source |
 |---|---|---|
-| `html-graphics` | Posters, flyers, covers, social posts and ads built in HTML/CSS and rendered to exact PNG/JPEG/PDF. Includes a renderer that checks the output, a lettering tool for drawn titles (warps, drips, extrusion, hand-lettered bounce, interlocking with the subject), image treatments (halftone, photocopy, riso, duotone, cut-outs, torn paper, silhouette contours, textures), an SVG filter library, composition guides, and a style library with a reference poster per style. | Written for this repo |
-| `canvas-design` | Art prints and abstract visual pieces as PNG/PDF, driven by a written design philosophy. Ships 29 open-licence (OFL) font families. | Anthropic |
-| `algorithmic-art` | Generative art in p5.js: flow fields, particles, patterns, textures, with an interactive parameter viewer. | Anthropic |
-| `theme-factory` | 10 curated colour and type themes, plus custom ones, applied consistently to decks, docs and pages. | Anthropic |
-| `frontend-design` | Distinctive web and landing-page design that avoids templated "AI look" defaults. | Anthropic |
-| `slack-gif-creator` | Animated GIFs, stickers and emoji with size and frame-rate constraints. | Anthropic |
-| `design` | Logos (55 styles), corporate identity (50 deliverables), icons, social images, banners and slides. Optional AI image generation. | ui-ux-pro-max |
-| `brand` | Brand identity, voice, messaging, guidelines template, logo usage rules, asset validation. | ui-ux-pro-max |
-| `banner-design` | Social covers, ad banners, website heroes and print banners at exact platform sizes, in 22 art-direction styles. | ui-ux-pro-max |
+| `html-graphics` | Posters, flyers, covers, social posts and ads in HTML/CSS, rendered to exact PNG/JPEG/PDF. Includes the checking renderer, a lettering tool for drawn titles (warps, drips, extrusion, hand-lettered bounce), image treatments (halftone, photocopy, riso, duotone, cut-outs, torn paper, textures), composition guides and the style library. | This repo |
+| `print-production` | Prepress: canvas size with bleed, preflight (PPI, colour mode), CMYK conversion, press PDF with crop marks. | This repo |
+| `canvas-design` | Art prints and abstract pieces as PNG/PDF. Ships 29 open-licence (OFL) font families. | Anthropic |
+| `algorithmic-art` | Generative art in p5.js: flow fields, particles, patterns, textures. | Anthropic |
+| `theme-factory` | 10 colour and type themes, plus custom ones, applied across decks, docs and pages. | Anthropic |
+| `frontend-design` | Web and landing-page design that avoids the templated "AI look". | Anthropic |
+| `slack-gif-creator` | Animated GIFs, stickers and emoji. | Anthropic |
+| `design` | Logos (55 styles), corporate identity (50 deliverables), icons, social images, banners. Optional AI image generation. | ui-ux-pro-max |
+| `brand` | Brand identity, voice, messaging, guidelines, logo usage rules. | ui-ux-pro-max |
+| `banner-design` | Social covers, ad banners, website heroes and print banners at exact platform sizes. | ui-ux-pro-max |
 | `design-system` | Turns a brand into primitive, semantic and component design tokens. | ui-ux-pro-max |
-| `slides` | Strategic HTML presentations with layout patterns and copywriting formulas. | ui-ux-pro-max |
-| `ui-ux-pro-max` | Searchable offline catalogue: 192 palettes, 74 font pairings, 79 styles, UX rules. | ui-ux-pro-max |
-| `print-production` | Prepress: canvas sizing with bleed, preflight (PPI, colour mode), CMYK conversion, press PDF with crop marks. | Written for this repo |
+| `slides` | HTML presentations with layout patterns and copywriting formulas. | ui-ux-pro-max |
+| `ui-ux-pro-max` | Offline search: 192 palettes, 74 font pairings, 79 styles, UX rules. | ui-ux-pro-max |
 
-Sources:
-- Anthropic: [anthropics/skills](https://github.com/anthropics/skills) at `dbd4588f`, Apache-2.0 (`LICENSE.txt` in each folder).
-- ui-ux-pro-max: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) at `28b3b8de`, MIT (`LICENSE.txt` added to each folder).
+## Using the tools without Claude
 
-The vendored skills are unmodified copies of upstream.
+```bash
+# Render an HTML design to PNG (--pdf adds a vector PDF, --scale 2 renders at retina size)
+npm run render -- projects/my-poster/poster.html
+
+# Image treatments: halftone, photocopy, duotone, riso, cutout, outline, torn, contour, texture
+python .claude/skills/html-graphics/scripts/treat.py halftone photo.jpg -o photo-halftone.png --width 2160
+
+# Re-render every style preview and rebuild catalog.jpg
+python .claude/skills/html-graphics/scripts/previews.py
+```
+
+## Optional extras
+
+- **AI-generated logos, mockups and icons** in the `design` skill: set `GEMINI_API_KEY` (or `MUAPI_API_KEY` / `ATLASCLOUD_API_KEY`) in your environment or in `~/.claude/.env`, and `pip install google-genai`. Without a key, Claude draws logos and icons as SVG by hand, and everything else works offline.
+- **Cleaner cut-outs** (subject on a transparent background): `pip install rembg onnxruntime`.
+
+## Credits and licences
+
+- Sample photos are public domain or CC0, from [scikit-image](https://scikit-image.org)'s sample data: see [`styles/_shared/CREDITS.md`](.claude/skills/html-graphics/styles/_shared/CREDITS.md).
+- Anthropic skills: [anthropics/skills](https://github.com/anthropics/skills) at `dbd4588f`, Apache-2.0.
+- ui-ux-pro-max skills: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) at `28b3b8de`, MIT.
+- Each vendored skill is an unmodified copy of upstream with its `LICENSE.txt` in its folder.
+
+## For maintainers
 
 Left out on purpose:
 - Anthropic's `brand-guidelines`, which applies Anthropic's own brand.
 - The `ui-styling` skill, which is shadcn/Tailwind code rather than graphic design.
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable), which is excellent for product UI but downloads a native engine binary. Install it as a plugin if you do a lot of interface work.
 
-## Setup
+To update a vendored skill, re-copy its folder from upstream at a newer commit and update the commit hash above. For the ui-ux-pro-max skills, keep the `LICENSE.txt` that was added to each folder.
 
-```bash
-pip install -r requirements.txt
-npm install && npx playwright install chromium   # HTML renderer and lettering tool
-pip install rembg onnxruntime                     # optional: background removal for cut-outs
-```
+---
 
-Optional: for AI-generated logos, identity mockups and icons in the `design` skill, set `GEMINI_API_KEY` (or `MUAPI_API_KEY` / `ATLASCLOUD_API_KEY`) in your environment or in `~/.claude/.env`. Without a key, Claude draws logos and icons as SVG by hand, and everything else works offline.
-
-## Style library
-
-`.claude/skills/html-graphics/styles/` holds the visual styles, each with a spec (palette, type, imagery, texture, composition, signature moves, don'ts, checks), CSS tokens and an original reference poster. `styles/catalog.jpg` shows them all; ask "show me the Art Deco style" to get a reference. Rebuild previews with `python3 .claude/skills/html-graphics/scripts/previews.py`.
-
-## Try it
-
-- "Design a logo for Ember, an artisan coffee roaster. Give me three directions first."
-- "Make an A3 gig poster for a jazz night on 14 March, print-ready."
-- "Create a brand identity for a Barcelona yoga studio: palette, type, logo and guidelines."
-- "Instagram carousel (5 slides) announcing our spring collection."
-- "Business cards for Ana Ruiz, architect. EU size, print-ready PDF."
-
-## Updating skills
-
-Re-copy a skill folder from its upstream repo at a newer commit and update the commit hash above. For the ui-ux-pro-max skills, keep the `LICENSE.txt` that was added to each folder.
+Made by [Alberto Valdes Rey](https://www.albertovaldesrey.com).
