@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 node_modules/
 .claude/skills/html-graphics/styles/*/export/
+
+# Your work: one folder per job. Kept out of the plugin so installs stay small
+# (the maintainer keeps his in a separate repo, cloned into this folder).
+projects/
