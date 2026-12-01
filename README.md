@@ -12,16 +12,16 @@ You need [Claude Code](https://claude.com/claude-code), Node.js 18+ and Python 3
 
 ### Option A: install as a plugin (works in any folder)
 
-Inside Claude Code, run:
+In a terminal:
 
+```bash
+claude plugin marketplace add Ledsav/graphic-design --sparse .claude-plugin .claude
+claude plugin install graphic-design@ledsav
 ```
-/plugin marketplace add Ledsav/graphic-design
-/plugin install graphic-design@ledsav
-```
 
-Restart Claude Code (or run `/reload-plugins`) and the design skills are available in every project. The first time Claude renders something it installs the renderer's Node packages, Chromium and the Python packages, and tells you before it does. To update later: `/plugin marketplace update ledsav`.
+Then start (or restart) Claude Code in any folder and ask for a design. The design skills are available in every project. The first time Claude renders something it installs the renderer's Node packages and Chromium into the plugin folder (and the Python packages if they're missing), and tells you before it does. To update later: `claude plugin marketplace update ledsav`, then `claude plugin update graphic-design@ledsav`.
 
-From a terminal, the same thing is `claude plugin marketplace add Ledsav/graphic-design` then `claude plugin install graphic-design@ledsav`.
+`--sparse` downloads only the plugin, not the example projects in this repo, so the download stays small. Inside Claude Code, `/plugin marketplace add Ledsav/graphic-design` and `/plugin install graphic-design@ledsav` work too, but they download the whole repo; on a slow connection that can hit Claude Code's git timeout (raise it with `CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=300000`).
 
 ### Option B: clone the repo
 
